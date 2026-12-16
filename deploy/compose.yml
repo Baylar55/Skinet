@@ -1,0 +1,58 @@
+services:
+  api:
+    image: ghcr.io/baylar55/skinet:latest
+    restart: unless-stopped
+    mem_limit: 350m
+    environment:
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      ConnectionStrings__DefaultConnection: Host=db;Database=skinet;Username=skinet;Password=${DB_PASSWORD}
+      ConnectionStrings__Redis: redis
+      StripeSettings__SecretKey: ${STRIPE_SECRET_KEY}
+      StripeSettings__WhSecret: ${STRIPE_WH_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 250m
+    environment:
+      POSTGRES_USER: skinet
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: skinet
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skinet"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    volumes:
+      - redis-data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - api
+
+volumes:
+  pg-data:
+  redis-data:
+  caddy-data:
