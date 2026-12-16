@@ -87,7 +87,6 @@ namespace API.Controllers
                     await hubContext.Clients.Client(connectionId).SendAsync("OrderCompleteNotification", order.ToDto() );
                 }
             }
-            throw new NotImplementedException();
         }
 
         private Event ConstructStripeEvent(string json)
