@@ -40,6 +40,7 @@ jobs:
           install -m 600 /dev/null key && echo "$SSH_KEY" > key
           OPTS="-i key -o StrictHostKeyChecking=accept-new"
           ssh $OPTS $TARGET "mkdir -p ~/skinet"
-          scp $OPTS deploy/compose.yml deploy/Caddyfile $TARGET:~/skinet/
+          scp $OPTS deploy/compose.yml deploy/Caddyfile deploy/backup.sh $TARGET:~/skinet/
+          ssh $OPTS $TARGET "chmod +x ~/skinet/backup.sh"
           echo "$GHCR_TOKEN" | ssh $OPTS $TARGET "docker login ghcr.io -u ${{ github.actor }} --password-stdin"
           ssh $OPTS $TARGET "cd ~/skinet && docker compose -f compose.yml pull api && docker compose -f compose.yml up -d && docker image prune -f"
