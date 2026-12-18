@@ -22,5 +22,6 @@ WORKDIR /app
 COPY --from=build /app .
 COPY --from=client /src/API/wwwroot ./wwwroot
 ENV ASPNETCORE_URLS=http://+:8080
+RUN mkdir /keys && chown app:app /keys
 USER app
 ENTRYPOINT ["dotnet", "API.dll"]

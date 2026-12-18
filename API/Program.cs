@@ -3,6 +3,7 @@ using Core.Entities;
 using Core.Interfaces;
 using Infrastructure.Data;
 using Infrastructure.Services;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -22,6 +23,11 @@ builder.Services.AddDbContext<StoreContext>(opt =>
             );
         });
     });
+
+// Set in production so auth cookies survive container recreation; unset locally (default key store).
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (keysPath is not null)
+    builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(keysPath)).SetApplicationName("skinet");
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
