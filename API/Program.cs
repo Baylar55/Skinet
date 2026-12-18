@@ -1,3 +1,4 @@
+using API.Extensions;
 using API.SignalR;
 using Core.Entities;
 using Core.Interfaces;
@@ -49,6 +50,7 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<ICouponService, CouponService>();
 
 builder.Services.AddSignalR();
+builder.Services.AddHealthChecks().AddCheck<DependenciesHealthCheck>("dependencies");
 
 builder.Services.AddIdentityApiEndpoints<AppUser>()
                 .AddRoles<IdentityRole>()
@@ -96,6 +98,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.MapGroup("api").MapIdentityApi<AppUser>();
 
