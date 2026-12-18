@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CartService } from '../../../core/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
 import { ConfirmationToken } from '@stripe/stripe-js';
@@ -10,6 +10,7 @@ import { PaymentCardPipe } from "../../../shared/pipes/payment-card.pipe";
   standalone: true,
   imports: [CurrencyPipe, AddressPipe, PaymentCardPipe],
   templateUrl: './checkout-review.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './checkout-review.component.scss'
 })
 export class CheckoutReviewComponent {

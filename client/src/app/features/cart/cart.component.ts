@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CartService } from '../../core/services/cart.service';
 import { CartItemComponent } from "./cart-item/cart-item.component";
 import { OrderSummaryComponent } from "../../shared/components/order-summary/order-summary.component";
@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CartItemComponent, OrderSummaryComponent, EmptyStateComponent],
   templateUrl: './cart.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cart.component.scss'
 })
 export class CartComponent{

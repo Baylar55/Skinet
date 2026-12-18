@@ -3,8 +3,8 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideClientHydration, withNoHttpTransferCache } from '@angular/platform-browser';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideClientHydration, withNoHttpTransferCache, withNoIncrementalHydration } from '@angular/platform-browser';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 import { InitService } from './core/services/init.service';
@@ -23,11 +23,11 @@ function initializeApp(initService: InitService){
 export const appConfig: ApplicationConfig = {
   providers: [
     { provide: APP_ID, useValue: 'app-skinet-' + Math.random().toString(36).substring(2, 9) },
-    provideClientHydration(withNoHttpTransferCache()),
+    provideClientHydration(withNoHttpTransferCache(), withNoIncrementalHydration()),
     provideZoneChangeDetection({ eventCoalescing: true }), 
     provideRouter(routes), 
     provideAnimationsAsync(),
-    provideHttpClient(withInterceptors([errorInterceptor, loadingInterceptor, authInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([errorInterceptor, loadingInterceptor, authInterceptor])),
     {
       provide:APP_INITIALIZER,
       useFactory:initializeApp,

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OrderService } from '../../../core/services/order.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Order } from '../../../shared/models/order';
@@ -22,6 +22,7 @@ import { AdminService } from '../../../core/services/admin.service';
     PaymentCardPipe,
   ],
   templateUrl: './order-detailed.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './order-detailed.component.scss',
 })
 export class OrderDetailedComponent implements OnInit {

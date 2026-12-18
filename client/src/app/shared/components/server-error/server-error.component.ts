@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatCard } from '@angular/material/card';
 import { Router } from '@angular/router';
 
@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [MatCard],
   templateUrl: './server-error.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './server-error.component.scss',
 })
 export class ServerErrorComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
 import { ShopComponent } from "./features/shop/shop.component";
@@ -8,6 +8,7 @@ import { ShopComponent } from "./features/shop/shop.component";
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, ShopComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent {

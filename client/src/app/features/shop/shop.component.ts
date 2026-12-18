@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from '../../shared/models/product';
 import { ShopService } from '../../core/services/shop.service';
 import { MatCard } from '@angular/material/card';
@@ -32,6 +32,7 @@ import { EmptyStateComponent } from "../../shared/components/empty-state/empty-s
     EmptyStateComponent
 ],
   templateUrl: './shop.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './shop.component.scss',
 })
 export class ShopComponent implements OnInit {

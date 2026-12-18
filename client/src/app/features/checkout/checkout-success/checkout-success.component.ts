@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { SignalrService } from '../../../core/services/signalr.service';
@@ -22,6 +22,7 @@ import { OrderService } from '../../../core/services/order.service';
     NgIf,
   ],
   templateUrl: './checkout-success.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './checkout-success.component.scss',
 })
 export class CheckoutSuccessComponent implements OnDestroy {

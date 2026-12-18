@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from '../../../shared/models/product';
 import {
   MatCard,
@@ -24,6 +24,7 @@ import { CartService } from '../../../core/services/cart.service';
     RouterLink,
   ],
   templateUrl: './product-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-item.component.scss',
 })
 export class ProductItemComponent {

@@ -1,4 +1,4 @@
-import { Component, inject, numberAttribute, OnInit } from '@angular/core';
+import { Component, inject, numberAttribute, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ShopService } from '../../../core/services/shop.service';
 import { ActivatedRoute } from '@angular/router';
 import { Product } from '../../../shared/models/product';
@@ -25,6 +25,7 @@ import { FormsModule } from '@angular/forms';
     FormsModule
   ],
   templateUrl: './product-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-details.component.scss',
 })
 export class ProductDetailsComponent implements OnInit {

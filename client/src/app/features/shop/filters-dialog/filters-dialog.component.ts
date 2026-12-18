@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ShopService } from '../../../core/services/shop.service';
 import { MatDivider } from '@angular/material/divider';
 import { MatListOption, MatSelectionList } from '@angular/material/list';
@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [MatDivider, MatSelectionList, MatListOption, MatButton, FormsModule],
   templateUrl: './filters-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './filters-dialog.component.scss',
 })
 export class FiltersDialogComponent {
