@@ -26,6 +26,9 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     ignore:
+      # must match EF Core 9 in Infrastructure; 10+ pulls .NET 10+ assemblies over net8.0
+      - dependency-name: "dotnet-ef"
+        versions: [">= 10.0.0"]
       # major versions ship 10.x Microsoft.Extensions.* over the net8.0 runtime
       - dependency-name: "Microsoft.Extensions.Identity.Stores"
         versions: [">= 9.0.0"]
@@ -52,6 +55,9 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     ignore:
+      # must match EF Core 9 in Infrastructure; 10+ pulls .NET 10+ assemblies over net8.0
+      - dependency-name: "dotnet-ef"
+        versions: [">= 10.0.0"]
       # v11 targets ASP.NET Core 10/11; project is net8.0
       - dependency-name: "Swashbuckle.AspNetCore"
         versions: [">= 11.0.0"]
@@ -68,6 +74,9 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     ignore:
+      # must match EF Core 9 in Infrastructure; 10+ pulls .NET 10+ assemblies over net8.0
+      - dependency-name: "dotnet-ef"
+        versions: [">= 10.0.0"]
       # major versions ship 10.x Microsoft.Extensions.* over the net8.0 runtime
       - dependency-name: "Microsoft.Extensions.Identity.Stores"
         versions: [">= 9.0.0"]
